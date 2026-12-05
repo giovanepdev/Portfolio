@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo de produtos — MaxTec · Giovane Pereira</title>
-  <meta name="description" content="Catálogo e controle de estoque para Mercado Livre e TikTok Shop, em Spring Boot, PostgreSQL e Thymeleaf.">
+  <meta name="description" content="Controle de anúncios e vendas do Mercado Livre, em Spring Boot, PostgreSQL e Thymeleaf.">
   <meta name="theme-color" content="#0B0B0E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,9 +21,8 @@
     <p class="status">Em produção</p>
     <h1>Catálogo de produtos — MaxTec</h1>
     <p class="apresentacao">
-      Catálogo e controle de estoque da loja onde trabalho, usado para abastecer os anúncios do
-      Mercado Livre e do TikTok Shop. Tem login e acesso por papéis: administrador, gerente de
-      estoque e visualizador.
+      Controle de anúncios e vendas do Mercado Livre da loja onde trabalho. Tem login e acesso
+      por papéis: Administrador, Cadastro e Visualizador.
     </p>
 
     <div class="acoes">
@@ -31,6 +30,7 @@
     </div>
 
     <p class="nota-demo">
+      <strong>A demonstração está congelada numa versão anterior, com controle de estoque.</strong>
       Entre como <strong>admin</strong> / <strong>demo2026</strong> — ou como <strong>estoque</strong>
       ou <strong>visualizador</strong>, para ver as permissões mudando. Dados fictícios. O servidor
       hiberna: a primeira abertura leva até 1 minuto.
@@ -41,25 +41,30 @@
       Especifiquei a arquitetura, o modelo de dados e os requisitos de usabilidade. O
       desenvolvimento foi assistido por IA a partir dessas especificações.
     </p>
+    <p class="apresentacao">
+      Decidi tirar o controle de estoque e levar para o sistema o que ficava em planilhas, como o
+      registro de vendas, sem guardar valores em dinheiro.
+    </p>
+
+    <h2>O que o sistema faz</h2>
     <ul class="lista">
       <li>
-        <strong>O estoque sai do histórico de movimentações</strong>, não de um campo de
-        quantidade. Cada entrada e saída vira um registro, e o saldo é a soma deles. Assim dá para
-        responder quem mexeu, quando e quanto — e um erro se conserta corrigindo a movimentação,
-        sem reescrever o saldo na mão.
+        <strong>Anúncios como tela inicial.</strong> Mostra se o produto está cadastrado, se está
+        anunciado e desde quando. A planilha de anúncios do Mercado Livre é importada direto para lá.
       </li>
       <li>
-        <strong>Uma interface separada para quem cuida do estoque físico.</strong> Quem conta
-        produto está em pé, no depósito, com o celular na mão e pouca familiaridade com sistema.
-        Essa tela tem busca por código de barras, botões grandes e um teclado numérico próprio.
+        <strong>Acompanhamento das vendas por etapa.</strong> Embalada, etiquetada e enviada, com
+        as atrasadas em destaque. O relatório de vendas do Mercado Livre também é importado.
       </li>
-      <li>
-        <strong>Contagem de inventário com progresso.</strong> Contar 200 produtos não acaba numa
-        sentada, então a tela mostra quanto já foi contado e leva direto ao primeiro item que falta.
-      </li>
+      <li><strong>Relatório do dia</strong>, pronto para copiar.</li>
+      <li><strong>Cadastro de produtos</strong> com fotos e cores.</li>
+      <li><strong>Três perfis de acesso:</strong> Administrador, Cadastro e Visualizador.</li>
     </ul>
 
-    <h2>As telas</h2>
+    <h2>As telas (versão anterior)</h2>
+    <p class="apresentacao">
+      Estas capturas são da versão com controle de estoque, a mesma que está na demonstração.
+    </p>
     <div class="galeria">
       <figure>
         <img src="previas/maxtec-catalogo.jpg" alt="Tela do catálogo, com busca e produtos agrupados por categoria" width="965" height="888" loading="lazy">
