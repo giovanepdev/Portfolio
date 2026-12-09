@@ -5,7 +5,9 @@
   --grafite: #26262D;
   --texto: #F2F0EC;
   --texto-fraco: #A3A3AD;
-  --vermelho: #E5383B;
+  --roxo: #A855F7;
+  /* Tom mais fundo para o botão cheio, onde o texto é branco */
+  --roxo-forte: #7E22CE;
   --azul: #4C8DFF;
   --largura-lateral: 240px;
 }
@@ -25,7 +27,7 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(60rem 40rem at 100% 0%, rgba(229, 56, 59, 0.14), transparent 60%),
+    radial-gradient(60rem 40rem at 100% 0%, rgba(168, 85, 247, 0.16), transparent 60%),
     radial-gradient(60rem 40rem at 0% 100%, rgba(76, 141, 255, 0.12), transparent 60%),
     var(--preto);
   background-attachment: fixed;
@@ -35,7 +37,7 @@ body {
   line-height: 1.6;
 }
 
-.ponto { color: var(--vermelho); }
+.ponto { color: var(--roxo); }
 
 a:focus-visible {
   outline: 2px solid var(--azul);
@@ -83,7 +85,7 @@ a:focus-visible {
 
 .lateral nav a[aria-current] {
   color: var(--texto);
-  border-left-color: var(--vermelho);
+  border-left-color: var(--roxo);
 }
 
 .redes {
@@ -152,7 +154,7 @@ h2 {
   font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 600;
   line-height: 1.1;
-  color: var(--vermelho);
+  color: var(--roxo);
 }
 
 h3 {
@@ -186,12 +188,12 @@ strong { color: var(--texto); font-weight: 600; }
 .botao:hover { background: rgba(76, 141, 255, 0.12); }
 
 .botao-principal {
-  border-color: var(--vermelho);
-  background: var(--vermelho);
+  border-color: var(--roxo-forte);
+  background: var(--roxo-forte);
   color: #fff;
 }
 
-.botao-principal:hover { background: #C92E31; }
+.botao-principal:hover { background: #6B21A8; }
 
 /* Cartões */
 
@@ -226,7 +228,7 @@ strong { color: var(--texto); font-weight: 600; }
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  border-top: 3px solid var(--vermelho);
+  border-top: 3px solid var(--roxo);
 }
 
 /* Prévia do projeto: mostra o topo da tela, que é a parte que explica o sistema */
@@ -293,7 +295,7 @@ strong { color: var(--texto); font-weight: 600; }
 .cartao h3 a {
   color: var(--texto);
   text-decoration: underline;
-  text-decoration-color: var(--vermelho);
+  text-decoration-color: var(--roxo);
   text-underline-offset: 4px;
   text-decoration-thickness: 2px;
 }
@@ -310,7 +312,7 @@ strong { color: var(--texto); font-weight: 600; }
 
 .status {
   font-size: 0.85rem;
-  color: var(--vermelho);
+  color: var(--roxo);
 }
 
 .periodo {
@@ -356,7 +358,7 @@ strong { color: var(--texto); font-weight: 600; }
 }
 
 .habilidades .estudando span {
-  color: var(--vermelho);
+  color: var(--roxo);
   font-size: 0.8rem;
   font-weight: 400;
 }
@@ -368,7 +370,7 @@ strong { color: var(--texto); font-weight: 600; }
 
 .lista li + li { margin-top: 0.4rem; }
 
-.lista li::marker { color: var(--vermelho); }
+.lista li::marker { color: var(--roxo); }
 
 .secao-contato footer {
   margin-top: 4rem;
@@ -486,7 +488,7 @@ strong { color: var(--texto); font-weight: 600; }
     font-size: 0.9rem;
   }
 
-  .lateral nav a[aria-current] { border-bottom-color: var(--vermelho); }
+  .lateral nav a[aria-current] { border-bottom-color: var(--roxo); }
 
   main { margin-left: 0; }
 
