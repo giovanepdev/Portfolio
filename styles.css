@@ -379,6 +379,19 @@ strong { color: var(--texto); font-weight: 600; }
 
 .lista li::marker { color: var(--roxo); }
 
+/* O endereço fica escrito para copiar, e não como link: um mailto abre o
+   cliente de e-mail padrão do sistema, que nem todo visitante tem configurado.
+   Um clique já seleciona o endereço inteiro. */
+.email {
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 600;
+  color: var(--texto);
+  word-break: break-all;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
 .secao-contato footer {
   margin-top: 4rem;
   color: var(--texto-fraco);
