@@ -432,6 +432,9 @@ strong { color: var(--texto); font-weight: 600; }
 
 .detalhe .lista { color: var(--texto-fraco); }
 
+/* Quando a lista vem logo depois de um parágrafo, e não de um título */
+.detalhe .apresentacao + .lista { margin-top: 1.2rem; }
+
 .galeria {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
