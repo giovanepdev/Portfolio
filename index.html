@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Giovane Pereira — Desenvolvedor</title>
-  <meta name="description" content="Estudante do técnico em Desenvolvimento de Sistemas no SENAI, em Salvador. Java web, MySQL e front-end com HTML, CSS e JavaScript.">
+  <meta name="description" content="Estudante do técnico em Desenvolvimento de Sistemas no SENAI, em Salvador. Front-end com HTML, CSS, JavaScript e Angular.">
   <meta name="theme-color" content="#0B0B0E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
   <!-- O ?v= força o navegador a baixar o CSS novo quando ele mudar -->
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <aside class="lateral">
@@ -44,8 +44,8 @@
       <p class="saudacao">Olá, eu sou o Giovane<span class="ponto">.</span></p>
       <h1>Construo sistemas web que resolvem problemas reais.</h1>
       <p class="apresentacao">
-        Estudante do técnico em Desenvolvimento de Sistemas no SENAI, em Salvador. Trabalho com Java
-        web e MySQL e cuido da operação digital de um negócio de importados.
+        Estudante do técnico em Desenvolvimento de Sistemas no SENAI, em Salvador, com foco em
+        front-end. Nota máxima no <a href="https://conecta-ti-bvgu.vercel.app/">SAEP 2026</a>.
       </p>
       <div class="acoes">
         <a class="botao botao-principal" href="#contato">Fale comigo</a>
@@ -67,10 +67,9 @@
         </div>
         <div class="cartao">
           <p>
-            Hoje estou estudando <strong>Angular</strong>, <strong>TypeScript</strong> e
-            <strong>Spring Boot</strong>. No nosso
-            TCC, o Ask.IA, sou o responsável pelo front-end em Angular, dentro de uma equipe de
-            quatro pessoas.
+            No TCC, o Ask.IA, fui o responsável pelo front-end em <strong>Angular</strong>, numa
+            equipe de quatro pessoas. Sigo estudando <strong>Angular</strong> e
+            <strong>TypeScript</strong>.
           </p>
         </div>
         <div class="cartao">
@@ -87,6 +86,26 @@
     <section id="projetos" class="secao">
       <h2>Projetos</h2>
       <div class="grade">
+        <article class="cartao projeto">
+          <h3><a href="https://ask-ia-app.vercel.app/">Ask.IA</a></h3>
+          <p class="status">No ar · TCC aprovado em dez/2026</p>
+          <p>
+            App gratuito de preparação para o ENEM: tira-dúvidas com IA em passos, correção de
+            redação nas 5 competências, flashcards, quiz, cronograma e progresso. Fui o
+            responsável pelo front-end, numa equipe de quatro pessoas, com desenvolvimento
+            assistido por IA.
+          </p>
+          <p class="stack">Angular · Spring Boot · PostgreSQL</p>
+          <div class="acoes-projeto">
+            <a class="link-projeto" href="https://ask-ia-app.vercel.app/">Abrir o app
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3Z"/><path d="M19 19H5V5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6Z"/></svg>
+            </a>
+            <a class="link-projeto" href="https://github.com/Ask-IA/ProjetoAskIA">Ver no GitHub
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3Z"/><path d="M19 19H5V5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6Z"/></svg>
+            </a>
+          </div>
+        </article>
+
         <article class="cartao projeto">
           <a class="previa" href="detalhe-maxtec.html" tabindex="-1" aria-hidden="true">
             <img src="previas/maxtec-catalogo.jpg" alt="" width="965" height="888" loading="lazy">
@@ -121,16 +140,14 @@
         </article>
 
         <article class="cartao projeto">
-          <h3><a href="https://github.com/Ask-IA/ProjetoAskIA">Ask.IA</a></h3>
-          <p class="status">TCC em andamento · apresentação em dez/2026</p>
+          <h3><a href="https://github.com/giovanepdev/SystVet">SystVet</a></h3>
+          <p class="status">Avaliação prática SAEP · nov/2026</p>
           <p>
-            App educacional com IA para o ensino médio: resolve exercícios, explica conceitos,
-            monta planos de estudo e tem um painel gamificado. Sou responsável pelo front-end.
-            Já temos a modelagem de negócio e o protótipo; a aplicação está funcional, aguardando
-            publicação.
+            Sistema para clínica veterinária com tutores, pets, agendamentos e login. Senhas com
+            hash e CPF criptografado no banco e mascarado na tela.
           </p>
-          <p class="stack">Angular · Spring Boot</p>
-          <a class="link-projeto" href="https://github.com/Ask-IA/ProjetoAskIA">Ver no GitHub
+          <p class="stack">HTML · CSS · JavaScript · Node.js · Express · TypeScript · SQLite</p>
+          <a class="link-projeto" href="https://github.com/giovanepdev/SystVet">Ver no GitHub
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3Z"/><path d="M19 19H5V5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6Z"/></svg>
           </a>
         </article>
@@ -177,9 +194,8 @@
           <h3>Técnico em Desenvolvimento de Sistemas</h3>
           <p class="periodo">SENAI · fev/2025 até hoje</p>
           <p>
-            Avaliação principal do 3º semestre, aprovada: o sistema de estoque Gostinho da
-            Promessa. TCC em andamento:
-            o Ask.IA, com apresentação em dezembro de 2026.
+            Nota máxima no SAEP 2026. TCC aprovado: o Ask.IA. Curso em andamento, com uma
+            matéria pendente.
           </p>
         </article>
         <article class="cartao">

@@ -266,6 +266,13 @@ strong { color: var(--texto); font-weight: 600; }
 
 .nota-demo strong { color: var(--texto); }
 
+/* Quando o cartão tem mais de um link, eles ficam lado a lado */
+.acoes-projeto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 /* Link visível no rodapé do cartão, para não depender do título ser clicável */
 .link-projeto {
   display: inline-flex;
