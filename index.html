@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
   <!-- O ?v= força o navegador a baixar o CSS novo quando ele mudar -->
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
   <aside class="lateral">
@@ -33,7 +33,7 @@
       <a href="https://www.linkedin.com/in/giovane-pereira-10614622a/" aria-label="LinkedIn">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
       </a>
-      <a href="#contato" aria-label="E-mail">
+      <a id="copiar-email" href="#contato" aria-label="Copiar o e-mail" title="Copiar o e-mail">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v.5l10 6.25L22 6.5V6H2Zm20 2.86-9.47 5.92a1 1 0 0 1-1.06 0L2 8.86V18h20V8.86Z"/></svg>
       </a>
     </div>
@@ -59,17 +59,17 @@
         <div class="cartao">
           <p>
             Faço o curso técnico em Desenvolvimento de Sistemas no <strong>SENAI</strong>, em
-            Salvador, desde 2025. A partir de uma base construída em aula com a turma, desenvolvi
-            um sistema de controle de estoque para a confeitaria da minha irmã, em
-            <strong>Java</strong> com <strong>MySQL</strong>, aprovado como avaliação principal de
-            uma matéria do 3º semestre.
+            Salvador, desde 2025. No TCC, o Ask.IA, um app de preparação para o ENEM com IA que
+            está no ar, fui o principal responsável pelo front-end em <strong>Angular</strong>,
+            numa equipe de quatro pessoas.
           </p>
         </div>
         <div class="cartao">
           <p>
-            No TCC, o Ask.IA, fui o responsável pelo front-end em <strong>Angular</strong>, numa
-            equipe de quatro pessoas. Sigo estudando <strong>Angular</strong> e
-            <strong>TypeScript</strong>.
+            A partir de uma base construída em aula com a turma, desenvolvi um sistema de
+            controle de estoque para a confeitaria da minha irmã, em <strong>Java</strong> com
+            <strong>MySQL</strong>, aprovado como avaliação principal de uma matéria do 3º
+            semestre. Sigo estudando <strong>Angular</strong> e <strong>TypeScript</strong>.
           </p>
         </div>
         <div class="cartao">
@@ -94,7 +94,7 @@
           <p class="status">No ar · TCC aprovado em dez/2026</p>
           <p>
             App gratuito de preparação para o ENEM: tira-dúvidas com IA em passos, correção de
-            redação nas 5 competências, flashcards, quiz, cronograma e progresso. Fui o
+            redação nas 5 competências, flashcards, quiz, cronograma e progresso. Fui o principal
             responsável pelo front-end, numa equipe de quatro pessoas, com desenvolvimento
             assistido por IA.
           </p>
@@ -220,7 +220,56 @@
     </section>
   </main>
 
+  <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+
   <script>
+    // O envelope da barra lateral copia o endereço, em vez de abrir o cliente de e-mail
+    const botaoEmail = document.getElementById('copiar-email');
+    const aviso = document.getElementById('aviso');
+    const endereco = document.querySelector('.email');
+    let esconder;
+
+    function mostrarAviso(texto) {
+      aviso.textContent = texto;
+      aviso.classList.add('visivel');
+      clearTimeout(esconder);
+      esconder = setTimeout(() => aviso.classList.remove('visivel'), 2800);
+    }
+
+    // Reserva para quando a API de área de transferência não existe ou é negada
+    function copiarNaMarra(texto) {
+      const campo = document.createElement('textarea');
+      campo.value = texto;
+      campo.setAttribute('readonly', '');
+      campo.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(campo);
+      campo.select();
+      campo.setSelectionRange(0, texto.length);
+      let copiou = false;
+      try { copiou = document.execCommand('copy'); } catch { copiou = false; }
+      campo.remove();
+      return copiou;
+    }
+
+    botaoEmail.addEventListener('click', async (evento) => {
+      evento.preventDefault();
+      const texto = endereco.textContent.trim();
+      let copiou = false;
+      try {
+        await navigator.clipboard.writeText(texto);
+        copiou = true;
+      } catch {
+        copiou = copiarNaMarra(texto);
+      }
+      if (copiou) {
+        mostrarAviso('E-mail copiado: ' + texto);
+      } else {
+        // Última saída: leva até o endereço, para a pessoa copiar na mão
+        document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+        mostrarAviso('Não consegui copiar. O endereço está logo abaixo.');
+      }
+    });
+
     // Marca na barra lateral a seção que está visível na tela
     const links = document.querySelectorAll('.lateral nav a');
     const secoes = document.querySelectorAll('main section[id]');
@@ -241,7 +290,9 @@
     // então o clique vale até a pessoa rolar por conta própria.
     let clicada = null;
 
-    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    // O envelope tem href="#contato" só como reserva, mas não leva a lugar nenhum
+    // quando a cópia dá certo, então ele fica de fora daqui
+    document.querySelectorAll('a[href^="#"]:not(#copiar-email)').forEach((link) => {
       link.addEventListener('click', () => {
         clicada = link.getAttribute('href').slice(1);
         marcarAtivo(clicada);

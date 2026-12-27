@@ -392,6 +392,36 @@ strong { color: var(--texto); font-weight: 600; }
   -webkit-user-select: all;
 }
 
+/* Aviso curto no rodapé da tela, quando o envelope copia o endereço */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 20;
+  max-width: calc(100vw - 2rem);
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--roxo);
+  border-radius: 10px;
+  background: var(--cartao);
+  color: var(--texto);
+  font-size: 0.95rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 0.6rem);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.aviso.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso { transition: none; }
+}
+
 .secao-contato footer {
   margin-top: 4rem;
   color: var(--texto-fraco);
